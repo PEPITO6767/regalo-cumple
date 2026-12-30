@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+    Una sorpresa para ti ♥
+  </title>
+
+  <link rel="stylesheet" href="estilos.css" />
+  <body>
+    <header>
+      <button class="logo" onclick="go(0)">Para ti ♡</button
+      ><button class="music" id="music"><i class="disc"></i><span>Reproducir música</span></button>
+    </header>
+    <audio id="song" loop></audio>
+    <main>
+      <section>
+        <small>✦ &nbsp; Una sorpresa para ti &nbsp; ✦</small>
+        <h1>¡Feliz cumpleaños!</h1>
+        <img class="sides" src="assets/hearts.webp" alt="" /><img
+          class="sides right"
+          src="assets/balloons.webp"
+          alt=""
+        />
+        <button id="open" onclick="go(1)">
+          <span class="sleeve" aria-hidden="true"
+            ><span class="lid"></span><span class="note">Para ti</span><span class="pocket"></span
+            ><span class="seal"><img src="assets/env.webp" alt="" /></span></span
+          ><span class="hint">Toca el sello para abrir el sobre</span>
+        </button>
+      </section>
+      <section hidden>
+        <h2>Elige tu sorpresa</h2>
+        <div class="choices">
+          <button onclick="go(2)"><img src="assets/mail.webp" alt="" />Tu carta</button>
+          <button onclick="go(3)"><img src="assets/flowers.webp" alt="" />Tus flores</button>
+          <button onclick="go(4)"><img src="assets/cake.webp" alt="" />Tu pastel</button>
+        </div>
+        <button class="back" onclick="go(0)">← Volver al sobre</button>
+      </section>
+      <section hidden>
+        <article class="paper">
+          <h2></h2>
+          <b></b>
+        </article>
+      </section>
+      <section hidden>
+        <h2>Un ramo para ti</h2>
+        <div class="garden"><img src="assets/bouquet.webp" alt="Ramo de tulipanes rosados" /></div>
+      </section>
+      <section hidden>
+        <h2 id="wish" aria-live="polite">Pide un deseo</h2>
+        <div class="spread">
+          <div class="album">
+            <div class="memory">
+              <div class="strip">
+                <span class="slot" data-foto="1">♥</span>
+
+                <span class="slot" data-foto="2">♥</span>
+              </div>
+              <svg class="bow" viewBox="0 0 100 112" aria-hidden="true">
+                <defs>
+                  <linearGradient id="silk" x2=".8" y2=".35">
+                    <stop stop-color="#480019" />
+                    <stop offset=".46" stop-color="#c22847" />
+                    <stop offset=".7" stop-color="#78011e" />
+                    <stop offset="1" stop-color="#490119" />
+                  </linearGradient>
+                </defs>
+                <g fill="url(#silk)" stroke="#69081e">
+                  <path d="M47 22Q29 36 4 82L20 107 52 27 72 110 95 83 55 21Z" />
+                  <path d="M48 18Q27 0 2 4L6 36Q20 38 49 23Q78 38 95 35L99 3Q77 0 48 18" />
+                  <rect x="41" y="12" width="17" height="19" rx="4" />
+                </g>
+              </svg>
+              <div class="camera">
+                <span class="slot" data-foto="3">♥</span>
+                <span class="keys">▣ •</span>
+              </div>
+            </div>
+          </div>
+          <div class="centerCake">
+            <button id="pastel" aria-label="Apagar la vela">
+              <img src="assets/top.webp" alt="Pastel de cerezas" /><i class="candle"></i>
+            </button>
+            <p class="hint" id="instruction">Toca la vela para apagarla</p>
+            <form id="wishForm" hidden>
+              <label for="wishText">Escribe tu deseo ♡</label>
+              <textarea
+                id="wishText"
+                rows="2"
+                maxlength="500"
+                required
+                placeholder="Este año deseo…"
+                aria-describedby="wishNotice"
+              ></textarea>
+              <p id="wishNotice">
+                Si lo envías, las personas con acceso al canal de Discord podrán leerlo.
+              </p>
+              <button type="submit">Enviar mi deseo a Discord</button>
+              <p role="status" id="wishStatus"></p>
+            </form>
+          </div>
+          <div class="player">
+            <div class="memory">
+              <button class="vinyl" aria-label="Reproducir música">
+                <span class="rotor"
+                  ><img alt="" /><svg viewBox="0 0 100 100" aria-hidden="true">
+                    <defs><path id="arc" d="M13 50a37 37 0 1 1 74 0a37 37 0 1 1 -74 0" /></defs>
+                    <text><textPath href="#arc" startOffset="25%" text-anchor="middle"></textPath></text>
+                    <text>
+                      <textPath href="#arc" startOffset="75%" text-anchor="middle"></textPath>
+                    </text></svg
+                ></span>
+              </button>
+              <span class="charm">♥</span>
+              <div class="print">
+                <span class="slot" data-foto="4">♥</span>
+              </div>
+              <div class="print">
+                <span class="slot" data-foto="5">♥</span>
+              </div>
+            </div>
+            <div class="track"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="contenido.js"></script>
+    <script src="regalo.js"></script>
+  </body>
+</html>
